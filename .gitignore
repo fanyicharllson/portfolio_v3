@@ -1,5 +1,5 @@
 # Ignore user-specific and sensitive files
-js/ai-chat.js
+# js/ai-chat.js
 
 # Node / npm
 node_modules/
@@ -27,3 +27,6 @@ logs/
 # Others
 .env
 .idea/
+
+# Local Netlify folder
+.netlify
