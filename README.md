@@ -56,6 +56,38 @@ Deployment
 - This is a static site — deployable to GitHub Pages, Netlify, Vercel, or any static host.
 - If deploying to GitHub Pages, put `index.html` at the repository root (already set) and enable Pages in the repo settings.
 
+AI chat setup (Gemini + Netlify Functions)
+
+The chat UI in `js/ai-chat.js` calls `/.netlify/functions/gemini-proxy`.
+That means AI responses work only when the site is served with Netlify Functions (Netlify deploy or `netlify dev`).
+
+1. Required environment variable (choose one auth mode)
+   - `GEMINI_API_KEY` (recommended simple setup)
+   - or `GEMINI_API_KEY_QUERY`
+   - or `GOOGLE_SERVICE_ACCOUNT_B64` (advanced)
+
+2. Where to set it
+   - Netlify dashboard: Site settings -> Environment variables
+   - Local dev: a `.env` file used by Netlify CLI
+
+3. Local run
+```powershell
+npm install
+npx netlify dev
+```
+
+Troubleshooting
+
+- `500 Server misconfiguration: missing credentials`
+  - Add one of the env vars above and redeploy/restart dev server.
+
+- `429` or quota/rate-limit upstream error
+  - Your key is valid but temporarily rate-limited or quota-limited.
+  - Waiting can help for short rate limits; if your daily quota is exhausted, it resets based on your Google AI plan/billing cycle.
+
+- `403` upstream error
+  - Key exists but API access is blocked (wrong project, missing API enablement, or restricted key).
+
 Attribution and license
 
 - Images in `assets/images/` should be your own or properly licensed.
