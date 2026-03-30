@@ -88,6 +88,37 @@ Troubleshooting
 - `403` upstream error
   - Key exists but API access is blocked (wrong project, missing API enablement, or restricted key).
 
+Contact form email delivery
+
+The contact form now posts to the Netlify Function `/.netlify/functions/contact-email`.
+To receive emails from submitted form data, configure these environment variables:
+
+- `RESEND_API_KEY`: API key from Resend
+- `CONTACT_TO_EMAIL`: your inbox email address (where submissions should arrive)
+- `CONTACT_FROM_EMAIL`: sender address verified in Resend (example: `Portfolio <noreply@yourdomain.com>`)
+
+Local testing
+
+1. Set env vars in the current PowerShell terminal:
+```powershell
+$env:RESEND_API_KEY="your_resend_api_key"
+$env:CONTACT_TO_EMAIL="you@example.com"
+$env:CONTACT_FROM_EMAIL="Portfolio <noreply@yourdomain.com>"
+```
+2. Run Netlify dev server:
+```powershell
+npx netlify dev
+```
+3. Submit the contact form in the browser and verify success message + inbox delivery.
+
+Production setup
+
+Set the same variables in Netlify Site settings -> Environment variables, then deploy:
+
+```powershell
+netlify deploy --prod
+```
+
 Attribution and license
 
 - Images in `assets/images/` should be your own or properly licensed.

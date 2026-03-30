@@ -135,39 +135,43 @@ window.addEventListener("load", () => {
   }, 100);
 });
 
-// Contact Form Handling with Formspree
+// Contact Form Handling via Netlify Function
 const contactForm = document.getElementById("contactForm");
 const formStatus = document.getElementById("formStatus");
 
 if (contactForm) {
   contactForm.addEventListener("submit", async function (e) {
     e.preventDefault();
-
-    // Get form action URL
-    const formAction = contactForm.getAttribute("action");
+    const submitButton = contactForm.querySelector('button[type="submit"]');
 
     // Show loading state
     formStatus.textContent = "Sending message...";
     formStatus.className = "form-status loading";
     formStatus.style.display = "block";
+    if (submitButton) submitButton.disabled = true;
 
-    // Get form data
     const formData = new FormData(contactForm);
+    const payload = {
+      name: String(formData.get("name") || "").trim(),
+      email: String(formData.get("email") || "").trim(),
+      subject: String(formData.get("subject") || "").trim(),
+      message: String(formData.get("message") || "").trim(),
+    };
 
     try {
-      // Send to Formspree
-      const response = await fetch(formAction, {
+      const response = await fetch("/.netlify/functions/contact-email", {
         method: "POST",
-        body: formData,
+        body: JSON.stringify(payload),
         headers: {
+          "Content-Type": "application/json",
           Accept: "application/json",
         },
       });
 
       if (response.ok) {
-        // Success!
+        const data = await response.json().catch(() => ({}));
         formStatus.textContent =
-          "✅ Message sent successfully! I'll get back to you soon.";
+          data.message || "✅ Message sent successfully! I'll get back to you soon.";
         formStatus.className = "form-status success";
         contactForm.reset();
 
@@ -176,19 +180,26 @@ if (contactForm) {
           formStatus.style.display = "none";
         }, 5000);
       } else {
-        // Error from Formspree
-        throw new Error("Form submission failed");
+        let errorMessage = "Message failed to send. Please try again.";
+        try {
+          const errorData = await response.json();
+          errorMessage = errorData.error || errorData.message || errorMessage;
+        } catch (err) {
+          // Keep default message when response is not valid JSON
+        }
+        throw new Error(errorMessage);
       }
     } catch (error) {
-      // Network error or other issue
       formStatus.textContent =
-        "❌ Oops! Something went wrong. Please try again or email me directly.";
+        `❌ ${error.message || "Oops! Something went wrong. Please try again or email me directly."}`;
       formStatus.className = "form-status error";
 
       // Hide error after 7 seconds
       setTimeout(() => {
         formStatus.style.display = "none";
       }, 7000);
+    } finally {
+      if (submitButton) submitButton.disabled = false;
     }
   });
 }

@@ -79,7 +79,7 @@ chatForm.addEventListener('submit', (e) => {
     }
 });
 
-async function sendMessage(message) {
+async function sendMessage( message) {
     // Add user message
     addMessage(message, 'user');
     
