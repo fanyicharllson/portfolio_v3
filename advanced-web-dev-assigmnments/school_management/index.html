@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ICT University – Student Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🎓</span>
+        <div>
+          <p class="logo-sub">ICT University</p>
+          <h1 class="logo-title">Student Dashboard</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn-icon" title="Toggle theme">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- STATS -->
+    <section class="stats-row" id="statsRow">
+      <div class="stat-card">
+        <span class="stat-label">Total Students</span>
+        <span class="stat-value" id="statTotal">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Average GPA</span>
+        <span class="stat-value" id="statGPA">0.00</span>
+      </div>
+      <div class="stat-card" id="deptStats">
+        <span class="stat-label">Departments</span>
+        <div class="dept-list" id="deptList"></div>
+      </div>
+    </section>
+
+    <!-- FORM SECTION -->
+    <section class="card form-section">
+      <h2 class="section-title" id="formTitle">Add New Student</h2>
+      <form id="studentForm" novalidate>
+        <input type="hidden" id="editId"/>
+        <div class="form-grid">
+          <div class="field">
+            <label for="studentId">Student ID</label>
+            <input type="text" id="studentId" placeholder="e.g. STU001"/>
+            <span class="error" id="err-studentId"></span>
+          </div>
+          <div class="field">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="e.g. Alice Mballa"/>
+            <span class="error" id="err-fullName"></span>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="e.g. alice@ict.cm"/>
+            <span class="error" id="err-email"></span>
+          </div>
+          <div class="field">
+            <label for="department">Department</label>
+            <select id="department">
+              <option value="">— Select Department —</option>
+              <option>Computer Science</option>
+              <option>Software Engineering</option>
+              <option>Information Systems</option>
+              <option>Cybersecurity</option>
+              <option>Data Science</option>
+              <option>Networks & Telecom</option>
+            </select>
+            <span class="error" id="err-department"></span>
+          </div>
+          <div class="field">
+            <label for="level">Level</label>
+            <select id="level">
+              <option value="">— Select Level —</option>
+              <option value="1">Level 1</option>
+              <option value="2">Level 2</option>
+              <option value="3">Level 3</option>
+              <option value="4">Level 4</option>
+            </select>
+            <span class="error" id="err-level"></span>
+          </div>
+          <div class="field">
+            <label for="gpa">GPA <small>(0.0 – 4.0)</small></label>
+            <input type="number" id="gpa" placeholder="e.g. 3.5" step="0.01" min="0" max="4"/>
+            <span class="error" id="err-gpa"></span>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submitBtn">Add Student</button>
+          <button type="button" class="btn btn-ghost" id="cancelEdit" style="display:none;">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- SEARCH & FILTER -->
+    <section class="card filter-section">
+      <div class="filter-grid">
+        <div class="field">
+          <label for="searchInput">🔍 Search</label>
+          <input type="text" id="searchInput" placeholder="Search by name or ID…"/>
+        </div>
+        <div class="field">
+          <label for="filterDept">Filter by Department</label>
+          <select id="filterDept">
+            <option value="">All Departments</option>
+            <option>Computer Science</option>
+            <option>Software Engineering</option>
+            <option>Information Systems</option>
+            <option>Cybersecurity</option>
+            <option>Data Science</option>
+            <option>Networks & Telecom</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filterLevel">Filter by Level</label>
+          <select id="filterLevel">
+            <option value="">All Levels</option>
+            <option value="1">Level 1</option>
+            <option value="2">Level 2</option>
+            <option value="3">Level 3</option>
+            <option value="4">Level 4</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sortBy">Sort By</label>
+          <select id="sortBy">
+            <option value="">None</option>
+            <option value="name">Name (A–Z)</option>
+            <option value="gpa-desc">GPA (High–Low)</option>
+            <option value="gpa-asc">GPA (Low–High)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABLE -->
+    <section class="card table-section">
+      <div class="table-header">
+        <h2 class="section-title">Students</h2>
+        <span id="tableCount" class="badge">0 records</span>
+      </div>
+      <div class="table-wrap">
+        <table id="studentTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Department</th>
+              <th>Level</th>
+              <th>GPA</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentBody"></tbody>
+        </table>
+        <div id="emptyState" class="empty-state">
+          <span>📋</span>
+          <p>No students yet. Add one above!</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CONFIRM MODAL -->
+  <div id="modal" class="modal-overlay" style="display:none;">
+    <div class="modal-box">
+      <h3>Delete Student?</h3>
+      <p id="modalMsg">Are you sure you want to remove this student?</p>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="confirmDelete">Yes, Delete</button>
+        <button class="btn btn-ghost" id="cancelDelete">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
