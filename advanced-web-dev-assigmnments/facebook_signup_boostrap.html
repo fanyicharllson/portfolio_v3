@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Facebook – Sign Up</title>
+
+  <!-- Bootstrap 5 CSS (local copy) -->
+  <link rel="stylesheet" href="css/bootstrap.min.css" />
+
+  <style>
+    /* ── Overall page background (Facebook blue-grey) ── */
+    body {
+      background-color: #f0f2f5;
+      font-family: Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── Centered wrapper ── */
+    .fb-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      min-height: 100vh;
+      padding: 40px 16px;
+      flex-wrap: wrap;          /* stack on small screens */
+    }
+
+    /* ── Left column: logo + tagline ── */
+    .fb-brand {
+      max-width: 420px;
+    }
+    .fb-brand .fb-logo {
+      color: #1877f2;           /* Facebook blue */
+      font-size: 3.8rem;
+      font-weight: 700;
+      letter-spacing: -2px;
+      line-height: 1;
+    }
+    .fb-brand .fb-tagline {
+      font-size: 1.45rem;
+      color: #1c1e21;
+      line-height: 1.35;
+      margin-top: 8px;
+    }
+
+    /* ── Right column: signup card ── */
+    .fb-card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      padding: 16px;
+      width: 396px;
+    }
+
+    /* ── "Create a new account" heading inside card ── */
+    .fb-card h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1c1e21;
+      margin-bottom: 4px;
+    }
+    .fb-card .fb-subtext {
+      font-size: 0.9rem;
+      color: #606770;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #dadde1;
+      padding-bottom: 16px;
+    }
+
+    /* ── Name row (two fields side by side) ── */
+    .name-row {
+      display: flex;
+      gap: 8px;
+    }
+    .name-row .form-control {
+      flex: 1;
+    }
+
+    /* ── All form inputs ── */
+    .fb-card .form-control {
+      background-color: #f5f6f7;
+      border: 1px solid #dddfe2;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      height: 40px;
+      padding: 8px 12px;
+    }
+    .fb-card .form-control:focus {
+      background-color: #fff;
+      border-color: #1877f2;
+      box-shadow: 0 0 0 2px rgba(24,119,242,0.25);
+    }
+
+    /* ── Labels for birthday & gender ── */
+    .fb-card .form-label-small {
+      font-size: 0.78rem;
+      color: #606770;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* ── Birthday selects row ── */
+    .bday-row {
+      display: flex;
+      gap: 8px;
+    }
+    .bday-row select {
+      flex: 1;
+    }
+
+    /* ── Gender radio buttons ── */
+    .gender-row {
+      display: flex;
+      gap: 8px;
+    }
+    .gender-box {
+      flex: 1;
+      border: 1px solid #dddfe2;
+      border-radius: 6px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      background-color: #f5f6f7;
+      cursor: pointer;
+    }
+
+    /* ── Terms text ── */
+    .fb-terms {
+      font-size: 0.72rem;
+      color: #777;
+      margin-top: 12px;
+      line-height: 1.4;
+    }
+    .fb-terms a {
+      color: #1877f2;
+      text-decoration: none;
+    }
+    .fb-terms a:hover {
+      text-decoration: underline;
+    }
+
+    /* ── Sign Up button ── */
+    .btn-signup {
+      background-color: #42b72a;   /* Facebook green for CTA */
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      height: 48px;
+      width: 100%;
+      margin-top: 16px;
+    }
+    .btn-signup:hover {
+      background-color: #36a420;
+      color: #fff;
+    }
+
+    /* ── "Already have account" link ── */
+    .fb-login-link {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.9rem;
+    }
+    .fb-login-link a {
+      color: #1877f2;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .fb-login-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* ── Footer links ── */
+    .fb-footer {
+      text-align: center;
+      padding: 20px 16px 30px;
+      font-size: 0.75rem;
+      color: #737373;
+    }
+    .fb-footer a {
+      color: #737373;
+      text-decoration: none;
+      margin: 0 4px;
+    }
+    .fb-footer a:hover { text-decoration: underline; }
+    .fb-footer .fb-copy {
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════ MAIN WRAPPER ══════════════ -->
+  <div class="fb-wrapper">
+
+    <!-- ── LEFT: Brand / Logo ── -->
+    <div class="fb-brand">
+      <!-- Facebook wordmark (text-based, no image needed) -->
+      <div class="fb-logo">facebook</div>
+      <p class="fb-tagline">
+        Connect with friends and the world around you on Facebook.
+      </p>
+    </div>
+
+    <!-- ── RIGHT: Signup Card ── -->
+    <div class="fb-card">
+      <h1>Create a new account</h1>
+      <p class="fb-subtext">It's quick and easy.</p>
+
+      <!-- ════ SIGNUP FORM ════ -->
+      <!-- novalidate lets us control validation ourselves if needed -->
+      <div id="signupForm">
+
+        <!-- First Name & Last Name on one row -->
+        <div class="name-row mb-2">
+          <input
+            type="text"
+            class="form-control"
+            id="firstName"
+            placeholder="First name"
+            required
+          />
+          <input
+            type="text"
+            class="form-control"
+            id="lastName"
+            placeholder="Surname"
+            required
+          />
+        </div>
+
+        <!-- Mobile or Email -->
+        <div class="mb-2">
+          <input
+            type="text"
+            class="form-control"
+            id="emailPhone"
+            placeholder="Mobile number or email address"
+            required
+          />
+        </div>
+
+        <!-- New Password -->
+        <div class="mb-2">
+          <input
+            type="password"
+            class="form-control"
+            id="password"
+            placeholder="New password"
+            required
+          />
+        </div>
+
+        <!-- Date of Birth -->
+        <div class="mb-2">
+          <span class="form-label-small">
+            Date of birth
+            <!-- Bootstrap tooltip trigger -->
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-placement="right"
+              title="Providing your birthday helps make sure you get the right Facebook experience."
+              style="cursor:help; color:#1877f2;"
+            >&#9432;</span>
+          </span>
+          <div class="bday-row">
+            <!-- Day -->
+            <select class="form-select" id="dobDay" style="background-color:#f5f6f7; border:1px solid #dddfe2;">
+              <option value="" disabled selected>Day</option>
+              <!-- Generate days 1–31 -->
+              <option>1</option><option>2</option><option>3</option>
+              <option>4</option><option>5</option><option>6</option>
+              <option>7</option><option>8</option><option>9</option>
+              <option>10</option><option>11</option><option>12</option>
+              <option>13</option><option>14</option><option>15</option>
+              <option>16</option><option>17</option><option>18</option>
+              <option>19</option><option>20</option><option>21</option>
+              <option>22</option><option>23</option><option>24</option>
+              <option>25</option><option>26</option><option>27</option>
+              <option>28</option><option>29</option><option>30</option>
+              <option>31</option>
+            </select>
+            <!-- Month -->
+            <select class="form-select" id="dobMonth" style="background-color:#f5f6f7; border:1px solid #dddfe2;">
+              <option value="" disabled selected>Month</option>
+              <option value="1">January</option>
+              <option value="2">February</option>
+              <option value="3">March</option>
+              <option value="4">April</option>
+              <option value="5">May</option>
+              <option value="6">June</option>
+              <option value="7">July</option>
+              <option value="8">August</option>
+              <option value="9">September</option>
+              <option value="10">October</option>
+              <option value="11">November</option>
+              <option value="12">December</option>
+            </select>
+            <!-- Year -->
+            <select class="form-select" id="dobYear" style="background-color:#f5f6f7; border:1px solid #dddfe2;">
+              <option value="" disabled selected>Year</option>
+              <!-- Years from 2010 down to 1924 -->
+              <script>
+                for (let y = 2010; y >= 1924; y--) {
+                  document.write(`<option value="${y}">${y}</option>`);
+                }
+              </script>
+            </select>
+          </div>
+        </div>
+
+        <!-- Gender -->
+        <div class="mb-2">
+          <span class="form-label-small">
+            Gender
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-placement="right"
+              title="You can change who sees your gender on your profile."
+              style="cursor:help; color:#1877f2;"
+            >&#9432;</span>
+          </span>
+          <div class="gender-row">
+            <!-- Female -->
+            <label class="gender-box" for="genderFemale">
+              Female
+              <input type="radio" name="gender" id="genderFemale" value="female" />
+            </label>
+            <!-- Male -->
+            <label class="gender-box" for="genderMale">
+              Male
+              <input type="radio" name="gender" id="genderMale" value="male" />
+            </label>
+            <!-- Custom -->
+            <label class="gender-box" for="genderCustom">
+              Custom
+              <input type="radio" name="gender" id="genderCustom" value="custom" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Terms & Privacy notice -->
+        <p class="fb-terms">
+          By clicking Sign Up, you agree to our
+          <a href="#">Terms</a>,
+          <a href="#">Privacy Policy</a> and
+          <a href="#">Cookies Policy</a>.
+          You may receive SMS notifications from us and can opt out at any time.
+        </p>
+
+        <!-- Sign Up CTA Button -->
+        <button class="btn-signup" onclick="handleSignup()">Sign Up</button>
+
+        <!-- Already have an account? -->
+        <div class="fb-login-link">
+          <a href="#">Already have an account?</a>
+        </div>
+
+      </div><!-- /signupForm -->
+    </div><!-- /fb-card -->
+  </div><!-- /fb-wrapper -->
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <div class="fb-footer">
+    <div>
+      <a href="#">English (UK)</a>
+      <a href="#">Français (France)</a>
+      <a href="#">Español</a>
+      <a href="#">Deutsch</a>
+      <a href="#">Português (Brasil)</a>
+      <a href="#">Italiano</a>
+      <a href="#">العربية</a>
+      <a href="#">हिन्दी</a>
+    </div>
+    <hr style="border-color:#dadde1; margin:10px auto; max-width:500px;" />
+    <div>
+      <a href="#">Sign Up</a>
+      <a href="#">Log In</a>
+      <a href="#">Messenger</a>
+      <a href="#">Facebook Lite</a>
+      <a href="#">Video</a>
+      <a href="#">Places</a>
+      <a href="#">Games</a>
+      <a href="#">Marketplace</a>
+      <a href="#">Meta Pay</a>
+      <a href="#">Meta Store</a>
+      <a href="#">Meta Quest</a>
+    </div>
+    <div>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Privacy Centre</a>
+      <a href="#">Groups</a>
+      <a href="#">About</a>
+      <a href="#">Create ad</a>
+      <a href="#">Create Page</a>
+      <a href="#">Developers</a>
+      <a href="#">Careers</a>
+      <a href="#">Cookies</a>
+      <a href="#">Ad choices</a>
+      <a href="#">Terms</a>
+      <a href="#">Help</a>
+    </div>
+    <p class="fb-copy">Meta &copy; 2026</p>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle (local copy — includes Popper for tooltips) -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* ── Activate Bootstrap tooltips ── */
+    const tooltipEls = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+    tooltipEls.forEach(el => new bootstrap.Tooltip(el));
+
+    /* ── Basic client-side signup handler ── */
+    function handleSignup() {
+      const first    = document.getElementById('firstName').value.trim();
+      const last     = document.getElementById('lastName').value.trim();
+      const contact  = document.getElementById('emailPhone').value.trim();
+      const password = document.getElementById('password').value;
+      const day      = document.getElementById('dobDay').value;
+      const month    = document.getElementById('dobMonth').value;
+      const year     = document.getElementById('dobYear').value;
+      const gender   = document.querySelector('input[name="gender"]:checked');
+
+      /* Simple validation */
+      if (!first || !last || !contact || !password || !day || !month || !year || !gender) {
+        alert('Please fill in all fields before signing up.');
+        return;
+      }
+      alert(`Welcome, ${first} ${last}! Your account has been created.`);
+    }
+  </script>
+</body>
+</html>
